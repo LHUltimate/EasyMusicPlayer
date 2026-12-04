@@ -1,0 +1,15 @@
+{
+	"required": true,
+	"package": "com.musicplayer.client.mixin",
+	"compatibilityLevel": "JAVA_25",
+	"client": [
+		"MusicManagerMixin",
+		"AbstractWidgetSoundMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	},
+	"overwrites": {
+		"requireAnnotations": true
+	}
+}
