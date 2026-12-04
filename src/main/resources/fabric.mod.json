@@ -8,7 +8,7 @@
 		"You"
 	],
 	"contact": {},
-	"license": "CC0-1.0",
+	"license": "MIT",
 	"icon": "assets/musicplayer/icon.png",
 	"environment": "client",
 	"entrypoints": {

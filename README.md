@@ -82,4 +82,4 @@ that one screen's draw and input methods. `minecraft_version` / `fabric_api_vers
 
 ## License
 
-CC0-1.0.
+MIT. See [LICENSE](LICENSE).
