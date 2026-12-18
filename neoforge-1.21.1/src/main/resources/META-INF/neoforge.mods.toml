@@ -1,0 +1,36 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="MIT"
+
+[[mods]]
+modId="musicplayer"
+version="${version}"
+displayName="Easy Music Player"
+description="Play any song in the game from the main menu or the pause menu. Skip, go back, pause, search the whole soundtrack, mute songs you never want to hear, import your own .ogg/.wav/.mp3 files from in-game and build playlists."
+authors="LHUltimate"
+logoFile="assets/musicplayer/icon.png"
+displayTest="IGNORE_ALL_VERSION"
+
+[[mixins]]
+config="musicplayer.mixins.json"
+
+[[dependencies.musicplayer]]
+modId="neoforge"
+type="required"
+versionRange="[21.1.0,)"
+ordering="NONE"
+side="CLIENT"
+
+[[dependencies.musicplayer]]
+modId="minecraft"
+type="required"
+versionRange="[1.21.1,1.22)"
+ordering="NONE"
+side="CLIENT"
+
+[[dependencies.musicplayer]]
+modId="java"
+type="required"
+versionRange="[21,)"
+ordering="NONE"
+side="CLIENT"

@@ -1,0 +1,73 @@
+plugins {
+    id 'java'
+    id 'net.neoforged.moddev' version "${moddevgradle_version}"
+}
+
+repositories {
+    mavenCentral()
+}
+
+neoForge {
+    version = project.neoforge_version
+
+
+    runs {
+        client {
+            client()
+        }
+    }
+
+    mods {
+        musicplayer {
+            sourceSet sourceSets.main
+        }
+    }
+}
+
+dependencies {
+    // Pure-Java MP3 decoder, packed into the mod jar below.
+    implementation "com.googlecode.soundlibs:jlayer:${project.jlayer_version}"
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.release = 21
+    options.encoding = 'UTF-8'
+}
+
+processResources {
+    def version = project.version
+    inputs.property "version", version
+
+    filesMatching("META-INF/neoforge.mods.toml") {
+        expand "version": version
+    }
+}
+
+jar {
+    archiveBaseName = "EasyMusicPlayer-v${project.version}-mc${project.minecraft_version}-neoforge"
+    archiveVersion = ""
+
+    manifest {
+        attributes(
+            'Implementation-Title': 'Easy Music Player',
+            'Implementation-Version': project.version
+        )
+    }
+
+    // jlayer goes straight into the jar, so players do not need to install it.
+    from({ configurations.runtimeClasspath.findAll { it.name.startsWith('jlayer-') }.collect { zipTree(it) } }) {
+        exclude 'META-INF/**'
+        exclude 'module-info.class'
+    }
+
+    // The LICENSE sits one folder up, next to the Fabric project.
+    from("../LICENSE") {
+        rename { "${it}_musicplayer" }
+    }
+}
